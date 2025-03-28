@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haze: air quality for your city</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>haze</h1>
+    <form id="search" autocomplete="off">
+      <input id="q" placeholder="Search a city…" aria-label="Search a city">
+      <ul id="suggest" hidden></ul>
+    </form>
+  </header>
+  <p class="lead">Current air quality and a 3-day outlook, anywhere. Free live data from Open-Meteo — no sign-up.</p>
+
+  <div class="chips" id="chips"></div>
+
+  <section class="hero card" id="hero">
+    <div class="dial">
+      <div class="aqi" id="aqiNum">—</div>
+      <div class="aqiLabel">US AQI</div>
+    </div>
+    <div class="heroText">
+      <div class="place" id="place">—</div>
+      <div class="cat" id="cat">Loading…</div>
+      <div class="pm" id="pm"></div>
+      <p class="advice" id="advice"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Last 24 hours & today</h2>
+    <div class="chartWrap"><svg id="chart" viewBox="0 0 720 200" preserveAspectRatio="none" role="img" aria-label="PM2.5 over time"></svg></div>
+    <div class="axis" id="axis"></div>
+  </section>
+
+  <section class="card">
+    <h2>Next days</h2>
+    <div class="forecast" id="forecast"></div>
+  </section>
+
+  <p class="status" id="status"></p>
+  <footer>AQI by the US EPA scale. Data: <a href="https://open-meteo.com/">Open-Meteo</a>. Also a CLI: <code>python -m haze Almaty</code>. <a href="https://github.com/zetatg/haze">Source</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
